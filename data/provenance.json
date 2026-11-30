@@ -1,0 +1,15 @@
+{
+  "dataset": "FIFA World Cup All Matches (1930\u20132026)",
+  "author": "Laxmikanta Roy",
+  "url": "https://www.kaggle.com/datasets/laxmikantaroy/fifa-world-cup-all-matches-19302026",
+  "version": 2,
+  "filename": "fifa_world_cup_all_matches_1930_2026.csv",
+  "sha256": "ec73b26421bd7bcba0d73a7d783754eba11028c95473203a5caa9f2e45366446",
+  "raw_rows": 1069,
+  "columns": 23,
+  "study_years": [
+    1930,
+    2022
+  ],
+  "notes": "Original CSV copied from the local Kagglehub version-2 cache; no raw values modified."
+}

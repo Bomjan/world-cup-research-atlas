@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: world-cup-research-atlas
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: >-
+      python -m pip install -r requirements-lock.txt &&
+      python -m pip check &&
+      python -m gunicorn --config gunicorn.conf.py --check-config app:server
+    startCommand: gunicorn --config gunicorn.conf.py app:server
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: GUNICORN_THREADS
+        value: "2"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"

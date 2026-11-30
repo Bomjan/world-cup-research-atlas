@@ -1,0 +1,14 @@
+image: python:3.12-slim
+
+stages:
+  - verify
+
+verify:
+  stage: verify
+  variables:
+    MPLCONFIGDIR: /tmp/matplotlib
+  script:
+    - python -m pip install -r requirements-lock.txt -r requirements-dev.txt
+    - python -m pytest -q
+    - python -m pip check
+    - python -m gunicorn --config gunicorn.conf.py --check-config app:server
