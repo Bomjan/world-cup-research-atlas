@@ -1,11 +1,16 @@
 # World Cup Research Atlas
 
-An interactive Dash dashboard for the CSA202 project **FIFA World Cup Analytics
+An interactive dashboard for the CSA202 project **FIFA World Cup Analytics
 (1930–2022): Scoring Trends, Home Advantage, and Competitive Balance**.
 
 Three research views show questions, filters, and charts.
 **Methods & data** covers the dataset, definitions, and limitations.
 Hypothesis tests remain in the notebook and research-summary download.
+
+**Netlify:** Deploy the self-contained browser dashboard in `web/` using
+[netlify.toml](netlify.toml). Follow the [Netlify guide](docs/netlify-deployment.md),
+or upload the extracted `netlify-dashboard.zip` folder. No backend is needed for
+this version. The Dash app remains available below for local use or Render.
 
 ## Run locally
 
@@ -127,6 +132,8 @@ notebook.ipynb        Executed research notebook using the shared analysis
 notebook.html         Original HTML export, retained as the source artifact
 proposal.pdf          Original research proposal
 tests/                Data integrity and Dash HTTP/callback checks
+web/                  Netlify dashboard, prepared data, and local Plotly assets
+netlify.toml          Netlify build and publish settings
 ```
 
 The notebook now imports the shared preparation and hypothesis-test functions.
@@ -136,6 +143,10 @@ The chosen dashboard stack is **Dash, Plotly, Bootstrap components, Pandas,
 NumPy, and SciPy**. The proposal's conflicting FastAPI/Streamlit dashboard
 references should be updated to match this implementation; the original PDF is
 preserved.
+
+The Netlify version uses **HTML, CSS, JavaScript, and Plotly.js**, with data
+exported from the same Python analysis. Browser calculations are checked against
+Python for all tournaments and representative filtered selections.
 
 ## Verification
 
@@ -164,6 +175,9 @@ size-limited, callback inputs are validated, and response headers prevent MIME
 sniffing and unwanted framing.
 
 ## Deployment
+
+For Netlify, follow the [Netlify deployment guide](docs/netlify-deployment.md).
+Only `web/` is published; the Python app and notebook stay in the repository.
 
 For Render, use the included [render.yaml](render.yaml) and follow the
 [Render deployment guide](docs/render-deployment.md). It configures a free

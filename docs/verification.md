@@ -110,3 +110,21 @@ All 37 Python tests and the standard production browser/accessibility checks
 passed. The browser run with prefixed Render environment variables was blocked
 by local socket permissions; the standard browser command passed. No Render
 service has been created and no hosted URL has been checked yet.
+
+## Netlify browser version
+
+Added a self-contained HTML/CSS/JavaScript dashboard in `web/`, the root
+`netlify.toml`, an upload ZIP, and `docs/netlify-deployment.md`. It serves only
+static files; Plotly, prepared data, and Methods text are bundled locally. The
+Python exporter uses the same checked CSV and Dash definitions. Browser summary,
+host comparisons, and trend calculations agree with Python for all 22 individual
+tournaments, the full study, and six filtered selections. Shootout matches remain
+draws on the pitch, and team filters retain both match participants.
+
+All 40 Python tests passed. Browser tests passed for all four views, CSV and
+summary downloads, no-host and empty selections, reset, keyboard year controls,
+and desktop/laptop/tablet/mobile sizing. All four views passed automated WCAG
+A/AA checks, with no browser or HTTP errors. Runtime requests stayed on the same
+origin, with no Dash API requests or external CDN calls. ZIP integrity and every
+packaged byte were checked against `web/`. No Netlify deployment has been made;
+the assigned hosted URL still needs a release check.

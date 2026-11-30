@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scoring trends, home advantage, and competitive balance across 22 men's World Cup tournaments, 1930–2022.">
+  <title>World Cup Research Atlas</title>
+  <link rel="icon" href="assets/pitch.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/00-bootstrap.min.css">
+  <link rel="stylesheet" href="assets/10-dashboard.css">
+  <link rel="stylesheet" href="static.css">
+  <script defer src="assets/plotly.min.js"></script>
+  <script type="module" src="dashboard.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#research-content">Skip to research</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><img class="brand-mark" src="assets/pitch.svg" alt=""><div><strong>World Cup</strong><span>Research atlas</span></div></div>
+      <div class="study-context"><strong>964</strong><span>played matches</span><strong>2,720</strong><span>goals on the pitch</span></div>
+      <nav class="research-nav" id="section" aria-label="Research sections">
+        <div class="form-check"><input class="nav-radio" type="radio" name="section" id="nav-scoring" value="scoring" checked><label class="nav-item" for="nav-scoring"><span><span class="nav-symbol" aria-hidden="true">◴</span>Scoring trends</span></label></div>
+        <div class="form-check"><input class="nav-radio" type="radio" name="section" id="nav-home" value="home"><label class="nav-item" for="nav-home"><span><span class="nav-symbol" aria-hidden="true">⌂</span>Home advantage</span></label></div>
+        <div class="form-check"><input class="nav-radio" type="radio" name="section" id="nav-balance" value="balance"><label class="nav-item" for="nav-balance"><span><span class="nav-symbol" aria-hidden="true">≋</span>Competitive balance</span></label></div>
+        <div class="form-check"><input class="nav-radio" type="radio" name="section" id="nav-methods" value="methods"><label class="nav-item" for="nav-methods"><span><span class="nav-symbol" aria-hidden="true">≡</span>Methods &amp; data</span></label></div>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-years">1930–2022</div><p>22 tournaments</p><div class="sidebar-credit">CSA202 research project</div></div>
+    </aside>
+    <main class="main-content" id="research-content" tabindex="-1">
+      <header class="topbar"><div class="project-name">FIFA World Cup analytics</div><span class="study-badge">Men’s tournaments 1930–2022</span></header>
+      <div id="study-panel"><div class="page-intro"><div><h1>Scoring trends</h1><p class="research-question">How have average goals per match changed over time?</p></div></div></div>
+      <section class="filters-panel" id="filters-panel" aria-labelledby="filters-heading" hidden>
+        <div class="explore-heading"><h2 id="filters-heading">Filters</h2><div class="filter-actions"><button class="reset-button" id="reset-filters" type="button">Reset filters</button><button class="download-button" id="download-button" type="button">Download CSV</button></div></div>
+        <div class="filter-grid">
+          <fieldset class="year-filter"><legend>Years <span id="year-label">1930–2022</span></legend><div class="year-inputs"><label for="year-min">From</label><input type="range" id="year-min" min="0" max="21" value="0" aria-valuetext="1930"><label for="year-max">To</label><input type="range" id="year-max" min="0" max="21" value="21" aria-valuetext="2022"></div></fieldset>
+          <div class="select-filter"><label for="team-filter">Team</label><select class="form-select" id="team-filter"></select></div>
+          <div class="select-filter"><label for="stage-filter">Stage</label><select class="form-select" id="stage-filter"></select></div>
+        </div>
+        <div class="scope-bar" role="status" aria-live="polite"><strong id="scope-label"></strong><span>Charts and CSV follow filters.</span></div>
+      </section>
+      <div id="charts-panel" aria-busy="true"><p class="loading-message" role="status">Loading matches…</p></div>
+      <noscript><p>This interactive dashboard needs JavaScript enabled.</p></noscript>
+      <footer class="page-footer"><span>Extra-time goals included; shootout kicks excluded.</span><div class="footer-links"><a href="research-summary.json" download>Research summary</a><a href="https://www.kaggle.com/datasets/laxmikantaroy/fifa-world-cup-all-matches-19302026" target="_blank" rel="noopener noreferrer">Dataset on Kaggle</a></div></footer>
+    </main>
+  </div>
+</body>
+</html>

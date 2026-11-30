@@ -13,3 +13,4 @@ __pycache__/
 .aws/
 node_modules/
 test-results/
+netlify-dashboard.zip

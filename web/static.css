@@ -1,0 +1,15 @@
+[hidden]{display:none!important}
+.year-filter{border:0;padding:0;margin:0;min-width:0}
+.year-filter legend{font-size:.875rem;color:#405b79;font-weight:700;margin-bottom:6px;float:none;width:auto}
+#year-label{font-weight:400;margin-left:8px;white-space:nowrap}
+.year-inputs{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:6px 8px}
+.year-inputs label{font-size:.8rem;margin:0}
+.year-inputs input{width:100%;min-width:0;height:20px;accent-color:#2456a6;cursor:pointer}
+.year-inputs input:focus-visible{outline:3px solid #8bbbf1;outline-offset:3px}
+.plot{width:100%;min-width:0}
+.chart-heading h2{font-size:1.08rem;margin-bottom:5px}
+.plot .main-svg{max-width:100%}
+.research-nav input:disabled{cursor:wait}
+.loading-message{padding:32px 0;color:#52647b}
+.data-table:focus-visible{outline:3px solid #8bbbf1;outline-offset:2px}
+@media print{.plot{break-inside:avoid}}

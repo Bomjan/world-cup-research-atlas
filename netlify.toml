@@ -1,0 +1,7 @@
+[build]
+  base = "web"
+  publish = "."
+  command = "node --check dashboard.mjs && node --check model.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"

@@ -2,7 +2,7 @@
   "name": "world-cup-research-atlas-checks",
   "private": true,
   "scripts": {
-    "test:browser": "node scripts/check-dashboard.cjs"
+    "test:browser": "node scripts/check-browser.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
